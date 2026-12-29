@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 218" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="papel" x2=".3" y2="1">
+      <stop stop-color="#fffdf0"/><stop offset=".55" stop-color="#fff4e8"/><stop offset="1" stop-color="#ffdbd4"/>
+    </linearGradient>
+    <linearGradient id="oro">
+      <stop stop-color="#c18157"/><stop offset=".28" stop-color="#ffda8a"/><stop offset=".55" stop-color="#be8050"/><stop offset=".8" stop-color="#ffe5a6"/><stop offset="1" stop-color="#bc7454"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#papel)" stroke="#fff8ee" stroke-width="3" d="M0 0H600L321 206Q300 222 279 206Z"/>
+  <path fill="none" stroke="url(#oro)" stroke-width="2.6" d="M4 -9 282 194Q300 208 318 194L596 -9"/>
+  <path fill="none" stroke="url(#oro)" d="M5 -15 284 189Q300 201 316 189L595 -15"/>
+</svg>

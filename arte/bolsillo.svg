@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="izquierda" x2=".8" y2=".5">
+      <stop stop-color="#fff6e9"/><stop offset=".74" stop-color="#ffdccf"/><stop offset="1" stop-color="#e9a498"/>
+    </linearGradient>
+    <linearGradient id="derecha" x1="1" x2=".2" y2=".5">
+      <stop stop-color="#ffe6db"/><stop offset=".7" stop-color="#ffcec1"/><stop offset="1" stop-color="#dc918b"/>
+    </linearGradient>
+    <linearGradient id="frente" x1=".25" y1=".4" x2=".7" y2="1">
+      <stop stop-color="#fff0df"/><stop offset="1" stop-color="#ffdbcc"/>
+    </linearGradient>
+    <linearGradient id="oro">
+      <stop stop-color="#b36838"/><stop offset=".43" stop-color="#f0bb69"/><stop offset="1" stop-color="#c07d42"/>
+    </linearGradient>
+    <path id="flor" d="M0 0C-26-31 0-33 0-26 5-35 22-25 0 0 22-25 35-11 27-7 38-3 24 11 0 0 30 7 27 24 16 21 16 32 0 37 0 0 1 36-17 32-16 21-26 26-30 6 0 0-27 9-38-3-27-8-32-17-13-21 0 0Z"/>
+    <path id="hoja" d="M0 0Q6-18 30-17 18-1 0 0Z"/>
+    <path id="estrella" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12Z"/>
+  </defs>
+  <path fill="url(#izquierda)" d="M0 0 301 214V380H0Z"/>
+  <path fill="url(#derecha)" d="M600 0 299 214V380H600Z"/>
+  <path d="M0 377 267 181Q300 157 333 181L600 377" fill="none" stroke="#bd745c" opacity=".38" stroke-width="4"/>
+  <path fill="url(#frente)" stroke="#fff5e8" stroke-width="3" d="M-5 385 267 183Q300 159 333 183L605 385Z"/>
+  <g fill="url(#oro)">
+    <path fill="none" stroke="url(#oro)" stroke-width="2" d="M9 377Q53 329 66 247M36 340Q69 318 124 335M48 315Q93 313 130 281M68 309Q79 298 79 287"/>
+    <use href="#flor" transform="translate(50 319) rotate(22) scale(.85)"/>
+    <use href="#flor" transform="translate(113 294) rotate(-17) scale(.54)"/>
+    <use href="#flor" transform="translate(65 255) rotate(8) scale(.45)"/>
+    <use href="#hoja" transform="translate(57 292) rotate(-90)"/>
+    <use href="#hoja" transform="translate(58 290) rotate(-31) scale(.65)"/>
+    <use href="#hoja" transform="translate(56 332) rotate(66)"/>
+    <use href="#hoja" transform="translate(93 329) rotate(49) scale(.8)"/>
+    <use href="#hoja" transform="translate(90 328) rotate(7) scale(.64)"/>
+    <use href="#hoja" transform="translate(125 284) rotate(8) scale(.56)"/>
+    <use href="#estrella" x="149" y="315"/><use href="#estrella" x="530" y="302"/>
+    <use href="#estrella" transform="translate(506 320) scale(.65)"/>
+    <circle cx="551" cy="316" r="2.5"/><circle cx="134" cy="335" r="3"/><circle cx="78" cy="285" r="4"/>
+  </g>
+</svg>

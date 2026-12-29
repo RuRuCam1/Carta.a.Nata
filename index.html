@@ -2,28 +2,55 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ff5d8f" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d6b6e9" />
   <title>Carta para Nata 💌</title>
   <meta name="description" content="Una carta hecha con código, con amor." />
-
-  <!-- Tipografías bonitas (si no hay internet, usa las del sistema) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="icon" href="arte/sello.webp" />
+  <link rel="preload" href="fuentes/caligrafia.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="estilos.css" />
+  <link rel="stylesheet" href="intro.css" />
 </head>
 <body>
-  <!-- Corazones flotantes de fondo (los crea el JavaScript) -->
+  <div id="cielo" aria-hidden="true"></div>
   <div id="fondoCorazones" aria-hidden="true"></div>
 
-  <!-- ============ PANTALLA DE ACCESO ============ -->
-  <main id="acceso" class="pantalla">
+  <main id="intro" class="pantalla">
+    <button type="button" id="omitirIntro">
+      Omitir
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+        <path d="m4 5 5 5-5 5m7-10 5 5-5 5"/>
+      </svg>
+    </button>
+    <h1 class="dedicatoria">
+      <span id="ocasion">Una carta</span>
+      <span class="titulo-script">Para Nata<svg viewBox="0 0 52 48" aria-hidden="true">
+        <path d="M11 16C5-4-8 7 16 43 70 6 41-11 14 20 10-12-11 7 17 43"/>
+      </svg></span>
+    </h1>
+    <button type="button" id="abrirSobre">
+      <span class="sobre" aria-hidden="true">
+        <span class="interior"></span>
+        <span class="papel">
+          <span>Con amor</span>
+          <svg viewBox="0 0 32 30"><path d="M16 28C-16 8 8-8 16 6 24-8 48 8 16 28Z"/></svg>
+        </span>
+        <span class="bolsillo"></span>
+        <span class="solapa"><img src="arte/sello.webp" alt="" draggable="false" /></span>
+      </span>
+      <span class="invitacion">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M6 10a5 5 0 1 1 8 0M8.4 21l-5-6c-1-1.7.8-3.2 2.3-2l2.6 2V7a1.65 1.65 0 0 1 3.3 0v6-2a1.65 1.65 0 0 1 3.3 0v2.5-1.3a1.65 1.65 0 0 1 3.3 0v2.5-1a1.6 1.6 0 1 1 3.2 0V17q0 3-2.5 5H10q-1 0-1.6-1Z"/>
+        </svg>
+        Toca el sobre para abrirlo
+      </span>
+    </button>
+  </main>
+
+  <main id="acceso" class="pantalla oculto">
     <section class="tarjeta tarjeta-acceso">
-      <h1 class="titulo-script" id="accesoTitulo">Carta para Nata</h1>
+      <img class="insignia" src="arte/sello.webp" alt="" />
+      <h1 class="titulo-script" id="accesoTitulo" tabindex="-1">Carta para Nata</h1>
       <p class="subtitulo" id="accesoSubtitulo"></p>
       <form id="formAcceso" class="form-acceso" novalidate>
         <div id="preguntas"></div>
@@ -35,11 +62,14 @@
     </section>
   </main>
 
-  <!-- ============ LA CARTA (oculta hasta desbloquear) ============ -->
   <main id="carta" class="pantalla oculto">
     <header class="cabecera">
       <p class="bienvenida-texto" id="bienvenida"></p>
-      <h1 class="titulo-script" id="cartaTitulo">Para Nata</h1>
+      <h1 class="titulo-script" id="cartaTitulo" tabindex="-1">Para Nata</h1>
+      <div id="aniversario" class="oculto" role="status">
+        <strong>¡Feliz aniversario!</strong>
+        <p id="duracion"></p>
+      </div>
       <p class="contador oculto" id="contador"></p>
       <div>
         <button id="botonMusica" class="boton-musica oculto" type="button">🎵 nuestra canción</button>
@@ -49,12 +79,11 @@
 
     <nav class="menu" id="menu" aria-label="Secciones de la carta"></nav>
     <section class="contenido" id="contenido"></section>
-
     <footer class="pie" id="pie"></footer>
   </main>
 
-  <!-- Primero el contenido editable, luego la lógica -->
   <script src="contenido.js"></script>
+  <script src="calendario.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -33,6 +33,30 @@
   let yaDesbloqueoSecreto = false;
   let intentosFallidos = 0;
 
+  const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function prepararIntro() {
+    const intro = $("#intro");
+    let respaldo;
+    function pasarAlAcceso() {
+      clearTimeout(respaldo);
+      intro.classList.add("oculto");
+      $("#acceso").classList.remove("oculto");
+      $("#accesoTitulo").focus({ preventScroll: true });
+      document.body.classList.add("lectura");
+      window.scrollTo(0, 0);
+    }
+
+    $("#omitirIntro").addEventListener("click", pasarAlAcceso);
+    $("#abrirSobre").addEventListener("click", () => {
+      if (menosMovimiento.matches) return pasarAlAcceso();
+      intro.classList.add("abriendo");
+      // El botón de omitir sigue disponible durante toda la secuencia.
+      $(".papel").addEventListener("animationend", pasarAlAcceso, { once: true });
+      respaldo = setTimeout(pasarAlAcceso, 3200);
+    }, { once: true });
+  }
+
   /* ============================ ACCESO ============================ */
 
   function construirAcceso() {
@@ -97,28 +121,25 @@
     $("#cartaTitulo").textContent = "Para " + CONTENIDO.paraQuien;
     $("#pie").textContent = CONTENIDO.pie;
 
-    actualizarContador();
-    prepararMusica();
+    $("#cartaTitulo").focus({ preventScroll: true });
     construirMenu(modoInvitada);
-
-    // Mostramos la primera opción
-    const primerChip = $(".chip");
-    if (primerChip) primerChip.click();
 
     // Una lluvia de bienvenida 💗
     lluviaDeCorazones(14);
   }
 
-  function actualizarContador() {
-    const cont = $("#contador");
-    const fecha = CONTENIDO.fechaAniversario;
-    if (!fecha) { cont.classList.add("oculto"); return; }
-    const inicio = new Date(fecha + "T00:00:00");
-    if (isNaN(inicio.getTime())) { cont.classList.add("oculto"); return; }
-    const dias = Math.floor((Date.now() - inicio.getTime()) / 86400000);
-    if (dias < 0) { cont.classList.add("oculto"); return; }
-    cont.textContent = CONTENIDO.textoContador + " " + dias + " días 💞";
-    cont.classList.remove("oculto");
+  function actualizarCalendario({ aniversario, duracion }) {
+    document.body.classList.toggle("aniversario", aniversario);
+    $("#ocasion").textContent = aniversario ? "¡Feliz aniversario!" : "Una carta";
+    $("#aniversario").classList.toggle("oculto", !aniversario);
+    $("#contador").classList.toggle("oculto", !duracion);
+    if (!duracion) return;
+
+    const { anios, meses, dias, totalDias } = duracion;
+    const diasTexto = n => n + (n === 1 ? " día" : " días");
+    $("#contador").textContent = CONTENIDO.textoContador + " " + diasTexto(totalDias) + " 💞";
+    $("#duracion").textContent = anios + (anios === 1 ? " año, " : " años, ")
+      + meses + (meses === 1 ? " mes y " : " meses y ") + diasTexto(dias) + " juntos";
   }
 
   function prepararMusica() {
@@ -126,6 +147,7 @@
     if (!url) return;
     const audio = $("#audio");
     const boton = $("#botonMusica");
+    audio.preload = "none";
     audio.src = url;
     boton.classList.remove("oculto");
     boton.addEventListener("click", function () {
@@ -163,28 +185,36 @@
 
     const menu = $("#menu");
     menu.innerHTML = "";
+    function seleccionar(chip, item, desplazar) {
+      for (const boton of menu.children) {
+        boton.classList.toggle("activo", boton === chip);
+        boton.setAttribute("aria-pressed", String(boton === chip));
+      }
+      const html = item.render();
+      if (html != null) {
+        pintarContenido(html, desplazar);
+        if (item.despues) item.despues();
+      }
+    }
     items.forEach((item) => {
       const chip = crear("button", "chip");
       chip.type = "button";
-      chip.innerHTML = (item.icono ? esc(item.icono) + " " : "") + esc(item.titulo);
-      chip.addEventListener("click", function () {
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("activo"));
-        chip.classList.add("activo");
-        const html = item.render();
-        if (html != null) {
-          pintarContenido(html);
-          if (item.despues) item.despues();
-        }
-      });
+      chip.textContent = (item.icono ? item.icono + " " : "") + item.titulo;
+      chip.addEventListener("click", () => seleccionar(chip, item, true));
       menu.appendChild(chip);
     });
+    if (menu.firstElementChild) seleccionar(menu.firstElementChild, items[0], false);
   }
 
-  function pintarContenido(html) {
+  function pintarContenido(html, desplazar = true) {
     const cont = $("#contenido");
     cont.innerHTML = html;
-    cont.firstElementChild &&
-      cont.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // Al entrar, dejar a la vista la bienvenida y el aniversario.
+    if (desplazar && cont.firstElementChild) {
+      cont.firstElementChild.scrollIntoView({
+        behavior: menosMovimiento.matches ? "auto" : "smooth", block: "nearest"
+      });
+    }
   }
 
   /* ============================ RENDERS ============================ */
@@ -226,9 +256,9 @@
       '<span class="candado">' + esc(sec.icono) + "</span>" +
       "<h2>" + esc(sec.titulo) + "</h2>" +
       "<p>" + esc(sec.instruccion) + "</p>" +
-      '<input id="claveSecreta" type="password" placeholder="' + esc(sec.placeholder) + '">' +
+      '<input id="claveSecreta" aria-label="Clave secreta" type="password" placeholder="' + esc(sec.placeholder) + '">' +
       '<button class="boton" id="botonSecreto" type="button">' + esc(sec.textoBoton) + "</button>" +
-      '<p class="mensaje-error" id="errorSecreto"></p>' +
+      '<p class="mensaje-error" id="errorSecreto" role="alert"></p>' +
       "</article>"
     );
   }
@@ -259,7 +289,7 @@
     const fin = CONTENIDO.final;
     return (
       '<article class="seccion final-centro">' +
-      '<span class="corazon-grande" id="corazonGrande">❤️</span>' +
+      '<button class="corazon-grande" id="corazonGrande" type="button" aria-label="Lluvia de corazones">❤️</button>' +
       "<h2>" + esc(fin.titulo) + "</h2>" +
       bloqueTextos(fin) +
       '<button class="boton" id="botonFinal" type="button" style="max-width:280px;margin:8px auto 0;">' +
@@ -281,6 +311,7 @@
     $("#carta").classList.add("oculto");
     $("#acceso").classList.remove("oculto");
     $("#accesoError").textContent = "";
+    $("#accesoTitulo").focus({ preventScroll: true });
     CONTENIDO.acceso.preguntas.forEach((_, i) => { const el = $("#preg" + i); if (el) el.value = ""; });
     window.scrollTo(0, 0);
     return null;
@@ -291,27 +322,43 @@
   const EMOJIS = ["💗", "💖", "💕", "💞", "🩷", "❤️", "💓"];
 
   function lluviaDeCorazones(cantidad) {
+    if (menosMovimiento.matches || document.hidden) return;
     const fondo = $("#fondoCorazones");
-    for (let i = 0; i < cantidad; i++) {
-      setTimeout(function () {
-        const h = crear("span", "corazon-flotante");
-        h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-        h.style.left = Math.random() * 100 + "vw";
-        h.style.fontSize = 14 + Math.random() * 24 + "px";
-        h.style.animationDuration = 4 + Math.random() * 4 + "s";
-        fondo.appendChild(h);
-        h.addEventListener("animationend", () => h.remove());
-      }, i * 90);
+    // Las ráfagas se escalonan en CSS sin crear un temporizador por corazón.
+    const disponibles = Math.min(cantidad, 48 - fondo.childElementCount);
+    for (let i = 0; i < disponibles; i++) {
+      const h = crear("span", "corazon-flotante");
+      h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      h.style.left = Math.random() * 97 + "%";
+      h.style.fontSize = 14 + Math.random() * 20 + "px";
+      h.style.animationDelay = i * 0.055 + "s";
+      h.style.animationDuration = 4 + Math.random() * 3 + "s";
+      h.addEventListener("animationend", () => h.remove());
+      h.addEventListener("animationcancel", () => h.remove());
+      fondo.appendChild(h);
     }
   }
 
-  // Un goteo suave y constante de corazones de fondo
-  function ambienteDeCorazones() {
-    const prefiereMenos = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefiereMenos) return;
-    setInterval(function () {
-      if (!document.hidden) lluviaDeCorazones(1);
-    }, 1100);
+  function prepararAmbiente() {
+    // Un conjunto fijo de partículas sustituye al intervalo permanente.
+    const cielo = $("#cielo");
+    for (let i = 0; i < 20; i++) {
+      const luz = crear("span", i % 4 ? "luz" : "luz estrella");
+      luz.style.left = (i * 37 % 97) + 1 + "%";
+      luz.style.top = (i * 53 % 91) + 5 + "%";
+      luz.style.animationDelay = -(i * 1.37) + "s";
+      cielo.appendChild(luz);
+    }
+    for (let i = 0; i < 4; i++) {
+      const corazon = crear("span", "corazon-ambiente");
+      corazon.textContent = EMOJIS[i];
+      corazon.style.left = [8, 76, 22, 90][i] + "%";
+      corazon.style.animationDelay = -(i * 4) + "s";
+      cielo.appendChild(corazon);
+    }
+    document.addEventListener("visibilitychange", () => {
+      document.body.classList.toggle("en-pausa", document.hidden);
+    });
   }
 
   /* ============================ INICIO ============================ */
@@ -328,7 +375,10 @@
     $("#formAcceso").addEventListener("submit", verificarAcceso);
     $("#verPistas").addEventListener("click", mostrarPistas);
     $("#modoInvitada").addEventListener("click", () => entrarALaCarta(true));
-    ambienteDeCorazones();
+    Calendario.observar(CONTENIDO.fechaAniversario, actualizarCalendario);
+    prepararAmbiente();
+    prepararMusica();
+    prepararIntro();
   }
 
   if (document.readyState === "loading") {

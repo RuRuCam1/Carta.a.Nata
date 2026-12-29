@@ -1,0 +1,197 @@
+/* El sobre y la indicación comparten una única zona táctil. */
+#intro {
+  overflow: hidden;
+  --ancho: min(74vw, 48vh, 440px);
+  justify-content: center;
+  padding: max(68px, env(safe-area-inset-top)) 12px max(36px, env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--tinta);
+}
+#intro svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#omitirIntro, .invitacion {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 249, 248, .42);
+  border: 1px solid #ffffffa1;
+  box-shadow: inset 0 1px 1px #fff4, 0 5px 22px #7736570d;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  font-weight: 600;
+  transition: background .25s;
+}
+#omitirIntro {
+  position: absolute;
+  top: max(clamp(18px, 4vh, 40px), env(safe-area-inset-top));
+  right: max(clamp(18px, 3vw, 44px), env(safe-area-inset-right));
+  z-index: 2;
+  gap: 7px;
+  font-size: .91rem;
+  padding: 0 17px;
+  min-height: 44px;
+}
+.dedicatoria { margin-bottom: clamp(22px, 5vh, 56px); }
+#ocasion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  font: 700 clamp(.74rem, 1.5vh, .91rem)/1.4 Quicksand, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .32em;
+  text-indent: .32em;
+  margin-bottom: clamp(16px, 2.4vh, 30px);
+}
+#ocasion::before, #ocasion::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+#ocasion::after { transform: scaleX(-1); }
+.dedicatoria .titulo-script {
+  font-size: min(18vw, 13.2vh, 134px);
+  word-spacing: .06em;
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: auto;
+  text-shadow: 0 2px 12px #fff8;
+}
+.dedicatoria svg {
+  position: absolute;
+  width: .36em;
+  left: 102%;
+  top: 6%;
+  transform: rotate(14deg);
+}
+#abrirSobre {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 14px;
+  position: relative;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+}
+.invitacion {
+  gap: 10px;
+  margin-top: clamp(50px, 8vh, 92px);
+  padding: 13px 24px;
+  font-size: clamp(.92rem, 2vh, 1.1rem);
+}
+@media (hover: hover) {
+  #omitirIntro:hover, #abrirSobre:hover .invitacion { background: #fff9; }
+}
+
+/* Piezas de papel en orden de profundidad. El sello gira con la solapa. */
+.sobre {
+  display: block;
+  width: var(--ancho);
+  aspect-ratio: 600 / 380;
+  position: relative;
+  perspective: 1000px;
+  box-shadow: 0 3px 2px #98384733, 0 14px 26px -8px #9b384954, 0 40px 58px -18px #9b385c55;
+  border-radius: 2.3% / 3.6%;
+  animation: flotar 5s ease-in-out infinite;
+}
+.interior, .bolsillo, .solapa, .papel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.interior {
+  background: linear-gradient(170deg,#c6737b,#ffbcac 50%);
+}
+.bolsillo { background: url(arte/bolsillo.svg) center / 100% 100%; }
+.solapa {
+  height: 57.37%;
+  background: url(arte/solapa.svg) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 3px #98483e45);
+  transform-origin: 50% 0;
+  z-index: 1;
+}
+.bolsillo::before, .solapa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(arte/papel.svg);
+  border-radius: inherit;
+}
+.bolsillo::before { clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+.solapa::before { clip-path: polygon(0 0, 50% 100%, 100% 0); }
+.solapa img {
+  position: absolute;
+  width: 20%;
+  left: 40%;
+  top: 66%;
+  filter: drop-shadow(1px 4px 3px #7a253950);
+}
+.papel {
+  inset: 5% 4%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font: 400 calc(var(--ancho) * .14)/1.25 var(--script);
+  background: url(arte/papel.svg), #fffaf0;
+  box-shadow: inset 0 0 0 10px #fff9ed, inset 0 0 0 11px #ddb27c;
+  border-radius: 3px;
+}
+#intro .papel svg { width: 8%; fill: #c23658; stroke: none; }
+@keyframes flotar {
+  0%, 100% { transform: translateY(2%) rotate(-4deg); }
+  50% { transform: translateY(-2.5%) rotate(-2deg); }
+}
+
+/* La carta pasa al frente solo cuando ya salió del bolsillo. */
+.abriendo .dedicatoria, .abriendo .invitacion { animation: atenuar .4s both; }
+.abriendo .sobre { animation-play-state: paused; }
+.abriendo .solapa { animation: abrir 1s .05s ease-in-out both; }
+.abriendo .papel { animation: extraer 2.8s cubic-bezier(.4, 0, .2, 1) both; }
+.abriendo #abrirSobre { animation: acercar 2.8s ease-in-out both; }
+@keyframes atenuar { to { opacity: 0; } }
+@keyframes abrir {
+  0% { transform: rotateX(0); z-index: 1; }
+  50% { z-index: 1; }
+  51% { z-index: -1; }
+  100% { transform: rotateX(180deg); z-index: -1; }
+}
+@keyframes extraer {
+  0%, 30% { transform: none; z-index: 0; }
+  61% { transform: translateY(-112%) rotateX(6deg); z-index: 0; }
+  62% { z-index: 2; }
+  80% { transform: translateY(-66%) translateZ(90px) rotate(3deg); z-index: 2; }
+  100% { transform: translateY(-54%) translateZ(370px) scale(1.6) rotate(3deg); z-index: 2; }
+}
+@keyframes acercar {
+  0% { transform: none; }
+  50%, 80% { transform: translateY(24%) rotateX(8deg); opacity: 1; }
+  100% { transform: translateY(20%); opacity: 0; }
+}
+@media (max-height: 540px) {
+  #intro { padding-block: 22px; }
+  .dedicatoria { margin-bottom: 10px; }
+  #ocasion { margin-bottom: 8px; font-size: .66rem; }
+  .invitacion { margin-top: 22px; padding: 9px 16px; }
+}
+@media (max-width: 480px) {
+  .dedicatoria { margin-bottom: 6vh; }
+  #ocasion { gap: 10px; }
+  .aniversario #ocasion { letter-spacing: .2em; }
+  .aniversario #ocasion::before, .aniversario #ocasion::after { display: none; }
+  #ocasion::before, #ocasion::after { width: 21px; }
+}
+@media (max-width: 360px) {
+  #ocasion::before, #ocasion::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sobre { transform: rotate(-3deg); }
+}
