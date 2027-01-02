@@ -1,4 +1,4 @@
-# Estación 28 · Beta 0.5
+# Estación 28 · Android 0.6 y base para iOS
 
 Una carta que se abre al terminar un viaje en tren. Incluye tres paradas interactivas, un álbum con 16 postales y un taller para escribir al reverso de cada una. Una tarjeta opcional ocupa el lugar 17.
 
@@ -33,6 +33,10 @@ La misma orden prepara los dos HTML, el proyecto de Android y el recurso que usa
 El JSON de un viaje sirve para trasladar cambios entre copias que ya contienen las mismas fotos. No reemplaza el respaldo de las 16 imágenes. El HTML de regalo y los paquetes compilados sí incorporan el contenido usado al generarlos.
 
 ## Android
+
+La portada nativa tiene tres accesos. **Álbum** y **Carta** muestran la edición incluida sin activar el navegador. **Viaje interactivo** abre la experiencia completa, donde puedes importar un JSON, jugar, ver la tarjeta opcional y escuchar una nota de voz. Si Android detiene el proceso de WebView, la aplicación intenta volver a la portada nativa.
+
+El lector directo abre los textos y las 16 imágenes originales de la compilación. Para ver las ediciones importadas posteriormente, entra en el viaje. Para actualizar también la lectura directa, incorpora tu JSON al respaldo, vuelve a generar los recursos y compila. En la demo, el lector directo muestra un título por postal. Los paisajes vectoriales se ven en el modo interactivo.
 
 1. Genera los archivos antes de abrir la carpeta en Android Studio. La configuración usa SDK 35, JDK 17 y el complemento de Android 8.8.2. Para compilar por terminal, usa Gradle 8.10.2 instalado localmente. Este proyecto no incluye el wrapper.
 2. Ejecuta `gradle :app:assembleDebug`. Encontrarás la prueba local en `app/build/outputs/apk/debug/app-debug.apk`. Puedes verificar sus recursos con `python3 comprobar.py app/build/outputs/apk/debug/app-debug.apk`.

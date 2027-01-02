@@ -84,6 +84,12 @@ def generate(private=False):
             name = thumb = landscape(i)
         cards.append(dict(src=name,thumb=thumb,caption=caption,day=day,time=time,prompt=prompts[i-1]))
     cards.append(dict(src='',thumb='',caption=labels['extra'],day='',time='',prompt=prompts[-1]))
+    reader = {key:data[key] for key in ('saludo','carta','firma')}
+    reader['relatos'] = data['relatos'][:16]
+    reader['fechas'] = [c['day'] or c['caption'] for c in cards[:16]]
+    reader['titulos'] = [c['caption'] for c in cards[:16]]
+    reader['subtitle'] = labels['caratula']
+    resources['lectura.json'] = js(reader).encode('utf-8')
     android = html.replace("img-src data:","img-src 'self' data:")
     for i,stem in enumerate(('lago','bosque')):
         placeholder = 'data:image/png;base64,@@'+stem+'@@'

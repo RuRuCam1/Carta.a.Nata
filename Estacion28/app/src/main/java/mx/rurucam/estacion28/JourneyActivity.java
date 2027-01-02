@@ -14,9 +14,34 @@ public final class JourneyActivity extends Activity {
     private static final int OPEN = 28;
     private static final String ORIGIN="https://appassets.androidplatform.net/";
     private WebView web;
+    private NativeReader reader;
     private ValueCallback<Uri[]> pending;
     @Override protected void onCreate(Bundle state){
         super.onCreate(state);
+        try {reader=new NativeReader(this);reader.home(null);}
+        catch(Exception missing){openJourney();}
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, new android.window.OnBackInvokedCallback() {
+                    @Override public void onBackInvoked() {backInJourney();}
+                });
+        }
+    }
+    void openJourney(){
+        try {launchWeb();}
+        catch(RuntimeException unavailable){returnToReader("Usa el álbum o la carta para leer sin el viaje.");}
+    }
+    private void returnToReader(String notice) {
+        WebView old=web;web=null;
+        if(pending!=null){pending.onReceiveValue(null);pending=null;}
+        if(old!=null){
+            if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);
+            old.destroy();
+        }
+        if(reader!=null)reader.home(notice);
+        else finish();
+    }
+    private void launchWeb(){
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(18,21,50));
         WebSettings cfg=web.getSettings();
@@ -30,6 +55,15 @@ public final class JourneyActivity extends Activity {
         cfg.setSupportMultipleWindows(false);
         cfg.setMediaPlaybackRequiresUserGesture(true);
         web.setWebViewClient(new WebViewClient(){
+            @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail) {
+                if (v==web && !isFinishing() && !isDestroyed())
+                    returnToReader("El viaje se interrumpió. Puedes seguir leyendo aquí.");
+                return true;
+            }
+            @Override public void onReceivedError(WebView v,WebResourceRequest request,WebResourceError error) {
+                if(request.isForMainFrame() && v==web && !isFinishing() && !isDestroyed())
+                    returnToReader("El viaje no pudo abrirse. Aquí tienes tus recuerdos.");
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest request){
                 String uri=request.getUrl().toString();
@@ -67,12 +101,6 @@ public final class JourneyActivity extends Activity {
         });
         setContentView(web);
         web.loadUrl(ORIGIN+"index.html");
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, new android.window.OnBackInvokedCallback() {
-                    @Override public void onBackInvoked() {backInJourney();}
-                });
-        }
     }
     @Override protected void onActivityResult(int code,int result,Intent data) {
         super.onActivityResult(code,result,data);
@@ -84,17 +112,19 @@ public final class JourneyActivity extends Activity {
     }
     private void backInJourney() {
         if (isFinishing() || isDestroyed()) return;
+        if(web==null){if(reader==null||!reader.back())moveTaskToBack(true);return;}
+        final WebView current=web;
         web.evaluateJavascript("typeof window.volverEnAndroid === 'function' && window.volverEnAndroid()", new ValueCallback<String>() {
             @Override public void onReceiveValue(String result) {
-                if (!"true".equals(result) && !isFinishing() && !isDestroyed()) moveTaskToBack(true);
+                if (current==web && !"true".equals(result) && !isFinishing() && !isDestroyed()) returnToReader(null);
             }
         });
     }
     @Override public void onBackPressed(){backInJourney();}
-    @Override protected void onPause(){web.evaluateJavascript("window.pauseJourney && pauseJourney()",null);web.onPause();super.onPause();}
-    @Override protected void onResume(){super.onResume();web.onResume();}
+    @Override protected void onPause(){if(web!=null){web.evaluateJavascript("window.pauseJourney && pauseJourney()",null);web.onPause();}super.onPause();}
+    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
     @Override protected void onDestroy(){
         if(pending!=null){pending.onReceiveValue(null);pending=null;}
-        web.destroy();super.onDestroy();
+        if(web!=null)web.destroy();super.onDestroy();
     }
 }

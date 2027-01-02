@@ -13,7 +13,10 @@ personal = (assets/'01.jpg').exists()
 src = base / ('personal/historia.json' if personal else 'web/ejemplo.json')
 story = json.loads(src.read_text(encoding='utf-8'))
 assert len(story['relatos']) == 17 and len(story['recuerdos']) == 3
-expected = {'index.html'}
+expected = {'index.html','lectura.json'}
+reader=json.loads((assets/'lectura.json').read_text(encoding='utf-8'))
+assert reader['relatos']==story['relatos'][:16] and len(reader['fechas'])==len(reader['titulos'])==16
+assert all(reader[k]==story[k] for k in ('saludo','carta','firma'))
 if personal:
     expected.update({'lago.png','bosque.png'})
     expected.update(f'{i:02}.jpg' for i in range(1,17))
