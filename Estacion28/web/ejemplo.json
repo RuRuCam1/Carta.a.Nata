@@ -1,0 +1,18 @@
+{
+  "version": 1, "fecha": "", "saludo": "A quien abra este sobre,",
+  "firma": "Con cariño,\nEl equipo de la estación",
+  "fotos": ["", "", ""], "voz": "",
+  "recuerdos": [
+    "Los dos boletos tienen el mismo número. El primero es para viajar y el segundo, para invitar a alguien.",
+    "Mira bien la ventana del tren. Hay lugares que se ven distintos en cada viaje.",
+    "Las luces de la cabaña ya se alcanzan a ver entre los árboles. Te llegó una carta."
+  ],
+  "carta": "Esta es una carta de muestra. En el taller puedes escribir una historia para cada postal, cambiar las paradas y grabar un mensaje por separado.\n\nCuando termines, guarda una copia del viaje y abre tu regalo sin conexión.\n\nBuen viaje.",
+  "relatos": [
+    "Dos boletos en el bolsillo. Por la ventanilla se alcanza a ver la primera curva del camino.",
+    "En el andén quedó un reloj detenido. En el tren nadie tiene prisa.",
+    "", "", "", "La niebla se levantó justo a tiempo para la foto.",
+    "", "", "", "", "", "", "", "", "", "", ""
+  ],
+  "credencial": "", "camara": 6
+}

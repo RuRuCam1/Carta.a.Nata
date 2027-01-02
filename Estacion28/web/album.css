@@ -1,0 +1,33 @@
+.accesos{display:flex;align-items:center;justify-content:center;gap:0}.accesos .ghost{white-space:nowrap}.accesos .ghost+.ghost:before{content:'✧';color:#ffc6aa;position:relative;left:-13px;display:inline-block;width:0;font-size:.85em}
+.archivo{min-height:100%;padding:70px clamp(14px,5vw,60px) 52px;background:linear-gradient(175deg,#15152fc9,#17172cf5 370px,#201830fa);text-align:center}
+.rollo{max-width:1010px;margin:auto}.rollo header{margin:0 auto 24px}.rollo .kicker{color:var(--gold)}.rollo h2{font-size:clamp(38px,6.7vw,75px);margin:12px auto 9px}.rollo header p{max-width:580px;margin:12px auto 18px;font-size:16px}
+.rollo header small{max-width:610px;font-size:13px;color:#dcc6c9;margin:12px auto}.rollo .hand{color:#f5c2bd}.acciones,.pasos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center}
+.pill{padding:9px 19px;min-height:44px;border:1px solid #ffe1cf70;line-height:1.25;font-size:15px}.principal{background:#ffdcc4;border-color:#ffdcc4;color:#29192e}.principal:hover{background:#fff0e0}
+.grupo{margin:34px 0}.fechador{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;color:#ffe1ce}.fechador:before{content:'';order:2;flex:1;border-top:1px solid #ffdbb844}.fechador h3{order:1;font-size:clamp(25px,3.6vw,38px);text-align:left}.fechador span{order:3;font-size:12px;letter-spacing:.16em;white-space:nowrap}
+.cuadros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.print,.frente,.dorso{background:linear-gradient(150deg,#fff8ee,#fbebda);border-radius:5px;color:var(--ink);box-shadow:0 9px 20px #08081838}
+.print{text-align:left;display:block;padding:clamp(6px,1.1vw,12px);padding-bottom:0;min-width:0}
+.print:hover{transform:translateY(-3px);background:#fff4e0}.print:active{transform:scale(.98)}
+.fotograma{display:grid;place-items:center;position:relative;background:#e9dbd4;aspect-ratio:1.1;overflow:hidden;border-radius:2px;width:100%}
+.fotograma img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;z-index:1}
+.pie{display:flex;gap:10px;align-items:center;min-height:45px;letter-spacing:.03em;font-size:14px}
+.pie b{color:#93374d;font-weight:400;border-right:1px solid #99344042;padding-right:10px}.sello{margin-left:auto;color:#ae3649;font-size:15px}.reservada .fotograma{background:#7f1b2b}
+.carnet{display:block;padding:20px 7px;background:linear-gradient(140deg,#9e2134,#651521);color:#ffebd5;letter-spacing:.16em;text-align:center;font-size:12px;width:100%;line-height:1.8}.carnet b{display:block;font:clamp(22px,3vw,38px)/1.1 Via;margin:9px 0;letter-spacing:0}
+.sola{background:#101228e8;padding:68px 15px 38px}.visor{max-width:1100px;margin:auto}.pasos{flex-wrap:nowrap;margin:0 auto 18px;max-width:560px;justify-content:space-between;gap:5px}.pasos .pill{width:50px;padding:5px;font-size:20px}.pliego{display:flex;align-items:center;gap:clamp(18px,4vw,48px);justify-content:center}
+.sobreFoto{min-width:0;max-width:100%;width:fit-content;margin:auto}.doble .sobreFoto{width:54%}
+.frente,.dorso{width:fit-content;max-width:100%;margin:auto;padding:clamp(7px,1vw,13px) clamp(7px,1vw,13px) 0;animation:come .33s both}
+.frente img{max-width:100%;max-height:calc(100vh - 270px);min-height:80px;display:block;object-fit:contain;margin:auto}.firmaFoto{padding:10px;color:#803448;letter-spacing:.08em;font-size:13px}
+.frente .carnet{padding:64px 24px}.dorso{padding:clamp(23px,4vw,48px);width:min(555px,100%);text-align:left}.dorso p{font:clamp(19px,2vw,22px)/1.6 Luz;overflow-wrap:anywhere;white-space:pre-line;margin:22px 0}.dorso .hand{color:var(--berry);text-align:right;font-size:38px}.dorso .kicker{color:#993849}.sobreFoto .pill{margin-top:19px}
+.escribe{padding:clamp(16px,2.7vw,32px);background:#28233eea;border-radius:23px;width:46%;border:1px solid #fff2}.escribe label:first-child{margin:0 0 12px;color:#ffc4bd;font:30px/1.15 Mano}.escribe textarea{padding:16px;line-height:1.56;min-height:160px}.escribe .acciones{margin-top:16px;justify-content:start}.escribe label.opcion{display:flex;gap:10px;align-items:center}.opcion input{flex:none;width:18px;height:18px;margin:0;accent-color:#f6b7aa}.escribe .ghost{padding:3px}.escribe .pill{font-size:15px}
+@media(max-width:730px){.pliego{flex-direction:column}.escribe,.doble .sobreFoto{width:min(100%,520px)}.doble .frente img{max-height:40vh}.archivo{padding:71px 14px 27px}.cuadros{grid-template-columns:repeat(2,minmax(0,1fr))}.grupo:first-of-type .print:first-child{grid-column:1/-1}.grupo:first-of-type .print:first-child .fotograma{aspect-ratio:16/9}.fotograma{aspect-ratio:.84}.pie{font-size:12px;letter-spacing:0;gap:6px;min-height:36px}.pie b{padding-right:5px}.acciones{gap:6px}.acciones .pill{font-size:14px;padding:9px 13px}.rollo header .ghost{padding:6px 10px}.escribe .acciones{gap:14px}.frente img{max-height:max(215px,calc(100vh - 270px))}.rollo header p{font-size:15px}.pasos .ghost{padding:5px}}
+@media(max-width:365px){.pie{font-size:11px;gap:3px}.acciones .pill{font-size:13px;padding:7px 10px}.sello{font-size:12px}.accesos button.ghost{font-size:13px}.carnet{padding:12px 4px}}
+@media(max-height:560px) and (min-width:610px){.sola{padding:10px 14px 25px}.pasos{max-width:400px;margin-bottom:8px}.frente img{max-height:calc(100vh - 173px)}.frente .firmaFoto{padding:5px}.sobreFoto .pill{margin-top:10px}}
+
+
+.avance{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:14px auto 17px;font-size:16px;color:var(--rose)}
+.avance .pill{font-weight:normal;color:var(--cream);padding:8px 16px;border-color:#ffd0be60;background:#ffd0be13}
+.avance .pill:hover{background:#ffd0be30}.escribe .cuenta{float:right;margin:8px 0 6px 10px;font-size:12px;font-variant-numeric:tabular-nums;color:#d8c1c8}
+#estado{min-height:1.6em}.escribe .acciones{clear:both}
+.letter .hand,.letter h2{overflow-wrap:anywhere}
+@media(max-width:600px){.avance{flex-direction:column;margin:10px auto 15px}.avance .pill{font-size:15px}.rollo header small{max-width:385px}.letter .hand{font-size:32px}.letter .end{font-size:26px}}
+@media(max-height:580px) and (max-width:580px){.stage{padding:66px 12px 20px}.panel{padding:20px 15px}.letter{padding:24px 19px}}
